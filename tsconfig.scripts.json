@@ -1,0 +1,23 @@
+{
+  // The Node side: the data and model pipeline. The engine modules a script
+  // imports come in with it, but `app/engine/**` is not listed, because the
+  // engine is browser code and `nuxt typecheck` checks it with the DOM types.
+  // No DOM here is what keeps a browser-only API out of a build script.
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["scripts/**/*.ts"]
+}

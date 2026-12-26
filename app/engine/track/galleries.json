@@ -1,0 +1,50 @@
+{
+ "source": "OSM tunnel=avalanche_protector on relation 89842",
+ "galleries": [
+  {
+   "start": 24888.0,
+   "end": 25035.7,
+   "name": "Galleria Scala"
+  },
+  {
+   "start": 25627.9,
+   "end": 25976.2,
+   "name": ""
+  },
+  {
+   "start": 26864.9,
+   "end": 27137.7,
+   "name": "Galleria Gr\u00fcm"
+  },
+  {
+   "start": 27810.0,
+   "end": 28049.4,
+   "name": "Galleria Pal\u00fc Sopra"
+  },
+  {
+   "start": 28286.4,
+   "end": 28632.9,
+   "name": "Galleria Pal\u00fc sotto"
+  },
+  {
+   "start": 28876.3,
+   "end": 28907.8,
+   "name": "Galleria Stablini"
+  },
+  {
+   "start": 30037.5,
+   "end": 30248.4,
+   "name": "Galleria Pila I"
+  },
+  {
+   "start": 30485.9,
+   "end": 30610.9,
+   "name": "Galleria Pila II"
+  },
+  {
+   "start": 31920.1,
+   "end": 32011.9,
+   "name": ""
+  }
+ ]
+}

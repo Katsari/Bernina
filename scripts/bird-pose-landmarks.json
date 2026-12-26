@@ -1,0 +1,174 @@
+{
+  "units": "photo pixels, x right, y down",
+  "note": "Landmarks marked by eye on the reference photos. Each view's scale and origin put the photo in the blueprint's frame (scripts/bird-blueprint.json: metres, origin on the perch under the feet, z toward the bill, y up), fitted to the blueprint's traced outline: z = (x - originX) * metresPerPixel, mirrored for a bird facing left, y = (originY - py) * metresPerPixel. side2 was taken about 18 degrees off the side, so the model is turned the same way before it is compared, as in bird-fit. Points behind feathers (knee, vent, tail base) are estimated from the outline.",
+  "side2": {
+    "photo": "side2.jpeg",
+    "facing": "left",
+    "turn": 18,
+    "points": {
+      "vent": [
+        318,
+        258
+      ],
+      "neckBase": [
+        252,
+        100
+      ],
+      "headCentre": [
+        232,
+        52
+      ],
+      "eye": [
+        214,
+        49
+      ],
+      "billTip": [
+        192,
+        66
+      ],
+      "tailSeen": [
+        385,
+        248
+      ],
+      "tailTip": [
+        428,
+        293
+      ],
+      "knee": [
+        290,
+        215
+      ],
+      "ankle": [
+        278,
+        252
+      ],
+      "ball": [
+        268,
+        270
+      ],
+      "shoulder": [
+        270,
+        98
+      ],
+      "wrist": [
+        220,
+        106
+      ],
+      "wingTip": [
+        400,
+        330
+      ]
+    },
+    "frame": {
+      "metresPerPixel": 0.0027,
+      "originX": 275.4,
+      "originY": 275.3
+    }
+  },
+  "side3": {
+    "photo": "side3.jpeg",
+    "facing": "right",
+    "turn": 0,
+    "points": {
+      "vent": [
+        590,
+        555
+      ],
+      "neckBase": [
+        925,
+        290
+      ],
+      "headCentre": [
+        1005,
+        195
+      ],
+      "eye": [
+        1025,
+        184
+      ],
+      "billTip": [
+        1113,
+        255
+      ],
+      "tailSeen": [
+        480,
+        500
+      ],
+      "tailTip": [
+        25,
+        545
+      ],
+      "knee": [
+        690,
+        520
+      ],
+      "ankle": [
+        725,
+        700
+      ],
+      "ball": [
+        760,
+        775
+      ],
+      "shoulder": [
+        865,
+        292
+      ],
+      "wrist": [
+        948,
+        415
+      ],
+      "wingTip": [
+        52,
+        452
+      ]
+    },
+    "frame": {
+      "metresPerPixel": 0.000734,
+      "originX": 736,
+      "originY": 797
+    }
+  },
+  "lines": [
+    [
+      "body",
+      "vent",
+      "neckBase"
+    ],
+    [
+      "neck",
+      "neckBase",
+      "headCentre"
+    ],
+    [
+      "bill",
+      "eye",
+      "billTip"
+    ],
+    [
+      "tail",
+      "tailSeen",
+      "tailTip"
+    ],
+    [
+      "thigh",
+      "knee",
+      "ankle"
+    ],
+    [
+      "tarsus",
+      "ankle",
+      "ball"
+    ],
+    [
+      "wing front",
+      "wrist",
+      "shoulder"
+    ],
+    [
+      "wing tip",
+      "wrist",
+      "wingTip"
+    ]
+  ]
+}

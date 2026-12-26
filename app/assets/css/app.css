@@ -1,0 +1,254 @@
+:root {
+  --red: #c8102e;
+  --red-deep: #a10c25;
+  --on-red: #ffffff;
+
+  --paper: #f7f3ec;
+  --paper-edge: #e6dfd2;
+  --ink: #1e2830;
+  --ink-dim: #5b646c;
+
+  --hud-panel: rgba(22, 29, 36, 0.78);
+  --hud-panel-strong: rgba(22, 29, 36, 0.86);
+  --hud-raised: rgba(255, 255, 255, 0.08);
+  --hud-pressed: rgba(255, 255, 255, 0.16);
+  --hud-border: rgba(255, 255, 255, 0.14);
+  --hud-text: #f5f1e8;
+  --hud-dim: #d0cbc0;
+  /* Red as text or a thin line on slate; the flag red is too dark there. */
+  --hud-accent: #ff6b7d;
+  --hud-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --hud-lift: 0 6px 24px rgba(0, 0, 0, 0.22);
+  --hud-scrim: rgba(10, 14, 20, 0.5);
+  --hud-blur: blur(12px) saturate(1.25);
+
+  --font-ui: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-md: 15px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-2xl: 40px;
+  --leading-tight: 1.2;
+  --leading: 1.4;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --icon-sm: 16px;
+  --icon: 20px;
+  --icon-lg: 24px;
+  --icon-stroke: 1.75;
+
+  --target: 44px;
+  --target-lg: 48px;
+  --edge: 12px;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 0.15s;
+  --slow: 0.35s;
+
+  /* Closing is quicker than opening, and nothing bounces on close. */
+  --duration-stagger: 40ms;
+  --duration-micro: 80ms;
+  --duration-quick: 150ms;
+  --duration-fast: 250ms;
+  --duration-slow: 400ms;
+  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.2, 0.64, 1);
+  --ease-toggle: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --distance-micro: 4px;
+  --distance-base: 8px;
+  --scale-small: 0.98;
+  --blur-small: 2px;
+
+  /* The chosen option of a segmented control: a lighter plate, not red, so
+     red stays for what is on and for the one main action. */
+  --hud-selected: rgba(255, 255, 255, 0.2);
+  --hud-hairline: rgba(255, 255, 255, 0.08);
+  --hud-track: rgba(0, 0, 0, 0.34);
+  /* Opacity the HUD fades back to while the flight glides with no input. */
+  --hud-calm: 0.4;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --hud-panel: rgba(250, 247, 241, 0.84);
+    --hud-panel-strong: rgba(250, 247, 241, 0.94);
+    --hud-raised: rgba(30, 40, 48, 0.06);
+    --hud-pressed: rgba(30, 40, 48, 0.12);
+    --hud-border: rgba(30, 40, 48, 0.13);
+    --hud-text: #1e2830;
+    --hud-dim: #4d565e;
+    --hud-accent: #b00d28;
+    --hud-shadow: none;
+    --hud-lift: 0 6px 24px rgba(30, 40, 48, 0.16);
+    --hud-scrim: rgba(30, 40, 48, 0.32);
+    --hud-selected: #ffffff;
+    --hud-hairline: rgba(30, 40, 48, 0.08);
+    --hud-track: rgba(30, 40, 48, 0.2);
+  }
+}
+
+/* Without a blur the world behind would show through sharp, so the plate
+   is made nearly solid instead. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --hud-panel: var(--hud-panel-strong);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#__nuxt {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #16202a;
+}
+
+body {
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hud-surface {
+  border: 1px solid var(--hud-border);
+  border-radius: var(--radius);
+  background: var(--hud-panel);
+  -webkit-backdrop-filter: var(--hud-blur);
+  backdrop-filter: var(--hud-blur);
+  box-shadow: var(--hud-lift);
+  color: var(--hud-text);
+  text-shadow: var(--hud-shadow);
+}
+
+.hud-label {
+  color: var(--hud-dim);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stage :focus-visible,
+.stage [data-pad-focus] {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.hud-icon {
+  flex: none;
+  width: var(--icon);
+  height: var(--icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hud-round {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--hud-border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--hud-text);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--fast) ease,
+    border-color var(--fast) ease,
+    color var(--fast) ease,
+    transform var(--fast) ease;
+}
+
+.hud-round .hud-icon {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  stroke-width: 2;
+}
+
+@media (pointer: coarse) {
+  .hud-round {
+    width: var(--target);
+    height: var(--target);
+  }
+}
+
+@media (hover: hover) {
+  .hud-round:hover:not(:disabled) {
+    border-color: var(--hud-accent);
+    color: var(--hud-accent);
+  }
+}
+
+.hud-round:active:not(:disabled) {
+  background: var(--hud-pressed);
+  transform: scale(0.94);
+}
+
+.hud-round:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+/* The throttle and the ride's Stand up / Sit down stay through the idle fade: a
+   seated rider rests for long and must still find the way up. A faded button still answers a tap. */
+@media (pointer: coarse) {
+  .stage__hud--idle > .dock > .dock__button:not(.dock__stance) {
+    opacity: 0;
+    transition-duration: 1.2s;
+  }
+}
+
+/* A desktop keeps its buttons in view, faded back, so the scene leads while gliding. */
+@media (pointer: fine) {
+  .stage__hud--idle > .dock > .dock__button:not(.dock__stance),
+  .stage__hud--idle > .place,
+  .stage__hud--idle > .speed {
+    opacity: var(--hud-calm);
+    transition-duration: 1.2s;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage * {
+    transition-duration: 0.01s !important;
+    animation-duration: 0.01s !important;
+  }
+}

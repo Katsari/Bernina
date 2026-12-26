@@ -1,0 +1,314 @@
+{
+  "$comment": "One entry per model. `npm run models` reads this file. Fields: id, source (under assets/raw/), out (under public/models/), orient.forward and orient.up (which signed axis the SOURCE model faces and which way is up; the pipeline turns every output to +z forward, +y up), scale (metres per source unit; one number, or three to scale the axes separately, which distorts the model and needs a reason here), drop (node and mesh names to delete, case-insensitive substrings), colors.byMaterial / colors.byMesh / colors.byTexture / colors.byRegion / colors.default (palette names from app/engine/palette.ts), mirror (also write a pre-mirrored copy for the left side), fixture (generated in code, written under public/models/fixtures/, git-ignored and never counted in the budget). orient and scale run before the colour rules, so byRegion axes and metres are output axes and metres.",
+  "models": [
+    {
+      "id": "cube",
+      "source": "test/cube.glb",
+      "out": "fixtures/cube.glb",
+      "fixture": true,
+      "drop": [
+        "DiscardMe"
+      ],
+      "colors": {
+        "byMaterial": {
+          "CubeBody": "rhbRed",
+          "CubeMark": "coachRoof"
+        }
+      },
+      "mirror": true
+    },
+    {
+      "id": "railcar",
+      "source": "test/railcar.glb",
+      "out": "fixtures/railcar.glb",
+      "fixture": true,
+      "orient": {
+        "forward": "+x"
+      },
+      "colors": {
+        "default": "rhbRed",
+        "byRegion": [
+          {
+            "label": "bogies",
+            "axis": "y",
+            "from": 0,
+            "to": 0.19,
+            "color": "bogie"
+          },
+          {
+            "label": "windows",
+            "axis": "y",
+            "from": 0.42,
+            "to": 0.78,
+            "color": "coachWindow"
+          },
+          {
+            "label": "roof",
+            "axis": "y",
+            "from": 0.88,
+            "to": 1,
+            "color": "coachRoof"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rail-straight",
+      "source": "kenney/train/railroad-rail-straight.glb",
+      "out": "track/rail-straight.glb",
+      "$comment": "Kit colours as they are. Base at y = 0 like every other model.",
+      "orient": {
+        "forward": "+z"
+      },
+      "scale": 2.0,
+      "colors": {
+        "byTexture": {
+          "cells": {}
+        }
+      }
+    },
+    {
+      "id": "track-tile",
+      "source": "kenney/train/railroad-straight.glb",
+      "out": "track/track-tile.glb",
+      "$comment": "Kit colours as they are. Base at y = 0 like every other model.",
+      "orient": {
+        "forward": "+z"
+      },
+      "scale": 2.0,
+      "colors": {
+        "byTexture": {
+          "cells": {}
+        }
+      }
+    },
+    {
+      "id": "fence",
+      "source": "kenney/nature/fence_simple.glb",
+      "out": "track/fence.glb",
+      "$comment": "Kenney Nature Kit pasture fence, two rails between posts, beside the line (track/fences.ts). Long on x in the kit, so forward +x turns its length onto z; scale 3 makes one piece a 3 m segment about 1 m high, the size of an alpine pasture fence. Exception to the keep-the-source-colour rule, proved by a render (renders/track-bed-wip): the glTF wood factor [1.0, 0.56, 0.38] reads salmon pink from the track, as the spruce entry found for the other Nature Kit materials. Wood becomes a weathered larch brown, the darker wood a shade under it, and the gate stones the scree grey.",
+      "orient": {
+        "forward": "+x"
+      },
+      "scale": 3.0,
+      "colors": {
+        "bakeMaterial": {
+          "remap": {
+            "wood": "#8a7358",
+            "woodDark": "#65523f",
+            "stone": "scree"
+          }
+        }
+      }
+    },
+    {
+      "id": "fence-gate",
+      "source": "kenney/nature/fence_gate.glb",
+      "out": "track/fence-gate.glb",
+      "$comment": "Kenney Nature Kit gate, one per longer fence run, same orientation and scale as the fence. Exception to the keep-the-source-colour rule, proved by a render (renders/track-bed-wip): the glTF wood factor [1.0, 0.56, 0.38] reads salmon pink from the track, as the spruce entry found for the other Nature Kit materials. Wood becomes a weathered larch brown, the darker wood a shade under it, and the gate stones the scree grey.",
+      "orient": {
+        "forward": "+x"
+      },
+      "scale": 3.0,
+      "colors": {
+        "bakeMaterial": {
+          "remap": {
+            "wood": "#8a7358",
+            "woodDark": "#65523f",
+            "stone": "scree"
+          }
+        }
+      }
+    },
+    {
+      "id": "bernese",
+      "source": "polypizza/dog.glb",
+      "out": "animals/bernese.glb",
+      "$comment": "Poly by Google's \"Dog\" is black, tan and white, which is a Bernese mountain dog, not a St. Bernard. It ships as what it is: a Swiss breed that belongs on the Bernina line. The author's painted texture is baked per triangle and nothing is repainted, so the collar and the tongue stay as drawn.",
+      "orient": {
+        "forward": "+z"
+      },
+      "scale": 0.2,
+      "colors": {
+        "bakeTexture": {
+          "perTriangle": true,
+          "shift": {
+            "maxLightness": 0.35,
+            "minSaturation": 0.15,
+            "lightness": 2.28,
+            "saturation": 0.72,
+            "hue": 11
+          }
+        }
+      }
+    },
+    {
+      "id": "ibex",
+      "source": "polypizza/goat.glb",
+      "out": "animals/ibex.glb",
+      "$comment": "Poly by Google's Goat, with its own painted texture baked. Chosen over Syl's ibex because it stands square, and Step 11 needs an animal that stands and watches. Syl's ibex has a better head but its mesh is a galloping pose with no skin and no animation, so it cannot be stood up. The body colours are shifted from the author's dark chocolate toward the grey-brown of a male alpine ibex, #3d2c22 to about #8a6f4e: only colours below 0.35 lightness and above 0.15 saturation move, so the pale belly, the pale inner legs, the face markings and the near-black lower legs stay as painted. Outstanding: this model's horns are short for an ibex.",
+      "orient": {
+        "forward": "+z"
+      },
+      "scale": 0.16,
+      "colors": {
+        "bakeTexture": {
+          "perTriangle": true
+        }
+      }
+    },
+    {
+      "id": "cow",
+      "source": "animals/cow-b.glb",
+      "out": "animals/cow.glb",
+      "$comment": "Quaternius \"Cow\" (Poly Pizza, CC0), brown and cream with horns, the Brown Swiss colouring of the Graubunden herds. Skinned and animated in the source; the bind pose is kept, so the cow stands square with its head level. Material colours kept as the author set them. 8.07 source units long, so 0.3 gives 2.4 m nose to tail and 1.38 m to the top of the head.",
+      "orient": {
+        "forward": "+z"
+      },
+      "scale": 0.3,
+      "colors": {
+        "bakeMaterial": {}
+      }
+    },
+    {
+      "id": "cow-b",
+      "source": "animals/cow.glb",
+      "out": "animals/cow-b.glb",
+      "$comment": "Quaternius \"Cow\" (Poly Pizza, CC0), black and white, a few in each herd for variety. Material colours kept. 0.27 matches the brown cow: 2.48 m long, 1.39 m tall.",
+      "orient": {
+        "forward": "+z"
+      },
+      "scale": 0.27,
+      "colors": {
+        "bakeMaterial": {}
+      }
+    },
+    {
+      "id": "eagle",
+      "source": "animals/golden-eagle.glb",
+      "out": "animals/eagle.glb",
+      "$comment": "Poly by Google \"Golden eagle\" (CC-BY 3.0), a perched bird with folded wings, so it stands on crags; the soaring eagles are generated in code. The author painted texture is baked per triangle. 10.25 source units tall, so 0.07 gives 0.72 m, a large female perched.",
+      "orient": {
+        "forward": "+z"
+      },
+      "scale": 0.07,
+      "colors": {
+        "bakeTexture": {
+          "perTriangle": true
+        }
+      }
+    },
+    {
+      "id": "boulder-a",
+      "source": "kenney/nature/stone_smallH.glb",
+      "out": "scatter/boulder-a.glb",
+      "orient": {
+        "forward": "+z"
+      },
+      "scale": 2.2,
+      "colors": {
+        "bakeMaterial": {
+          "remap": {
+            "stone": "rock",
+            "_defaultMat": "rock"
+          }
+        }
+      },
+      "$comment": "Exception to the keep-the-source-colour rule, proved by a render: the Nature Kit's glTF export carries baseColorFactor values that are not the kit's colours. leafsDark is [0.169, 0.651, 0.667], which is turquoise, and woodBarkDark is [0.800, 0.463, 0.369], a pale pink. The kit's real colours live in colormap.png, which the glTF variant does not ship and whose UVs it does not carry. So each named material is remapped to the nearest palette colour in app/engine/palette.ts."
+    },
+    {
+      "id": "boulder-b",
+      "source": "kenney/nature/stone_smallE.glb",
+      "out": "scatter/boulder-b.glb",
+      "orient": {
+        "forward": "+z"
+      },
+      "scale": 2.0,
+      "colors": {
+        "bakeMaterial": {
+          "remap": {
+            "stone": "rock",
+            "_defaultMat": "rock"
+          }
+        }
+      },
+      "$comment": "Exception to the keep-the-source-colour rule, proved by a render: the Nature Kit's glTF export carries baseColorFactor values that are not the kit's colours. leafsDark is [0.169, 0.651, 0.667], which is turquoise, and woodBarkDark is [0.800, 0.463, 0.369], a pale pink. The kit's real colours live in colormap.png, which the glTF variant does not ship and whose UVs it does not carry. So each named material is remapped to the nearest palette colour in app/engine/palette.ts."
+    },
+    {
+      "id": "log",
+      "source": "kenney/nature/log_large.glb",
+      "out": "scatter/log.glb",
+      "orient": {
+        "forward": "+z"
+      },
+      "scale": 2.0,
+      "colors": {
+        "bakeMaterial": {
+          "remap": {
+            "woodBark": "#6b4a32",
+            "woodInner": "wallOchre"
+          }
+        }
+      },
+      "$comment": "Exception to the keep-the-source-colour rule, proved by a render: the Nature Kit's glTF export carries baseColorFactor values that are not the kit's colours. leafsDark is [0.169, 0.651, 0.667], which is turquoise, and woodBarkDark is [0.800, 0.463, 0.369], a pale pink. The kit's real colours live in colormap.png, which the glTF variant does not ship and whose UVs it does not carry. So each named material is remapped to the nearest palette colour in app/engine/palette.ts."
+    },
+    {
+      "id": "rock-cliff",
+      "source": "kenney/nature/cliff_large_stone.glb",
+      "out": "scatter/rock-cliff.glb",
+      "orient": {
+        "forward": "-z"
+      },
+      "scale": [
+        4,
+        4,
+        8
+      ],
+      "colors": {
+        "bakeMaterial": {
+          "remap": {
+            "stone": "granite",
+            "_defaultMat": "granite"
+          }
+        }
+      },
+      "$comment": "Step 18 rock outcrop set into steep slopes. The kit's jagged face points -z, so forward -z turns it to +z, which the rock shader then turns downhill. Depth is doubled over the kit's (8 against 4) because the flat back is buried in the slope: at the kit's depth the back showed above the ground on slopes under 50 degrees. Same Nature Kit colour exception as the boulders, remapped to the step 18 granite."
+    },
+    {
+      "id": "rock-tall",
+      "source": "kenney/nature/stone_tallA.glb",
+      "out": "scatter/rock-tall.glb",
+      "orient": {
+        "forward": "+z"
+      },
+      "scale": 2.5,
+      "colors": {
+        "bakeMaterial": {
+          "remap": {
+            "stone": "granite",
+            "_defaultMat": "granite"
+          }
+        }
+      },
+      "$comment": "Step 18 standing granite outcrop, 2.5 m at scale 1. Same Nature Kit colour exception as the boulders."
+    },
+    {
+      "id": "rock-slab",
+      "source": "kenney/nature/rock_largeC.glb",
+      "out": "scatter/rock-slab.glb",
+      "orient": {
+        "forward": "+z"
+      },
+      "scale": 3,
+      "colors": {
+        "bakeMaterial": {
+          "remap": {
+            "dirt": "granite",
+            "grass": "granite"
+          }
+        }
+      },
+      "$comment": "Step 18 low granite slab, 3.2 m by 3.1 m and 1 m high at scale 1. The kit's green top is remapped to granite too: a green cap read as a hat on a rock. Same Nature Kit colour exception as the boulders."
+    }
+  ]
+}

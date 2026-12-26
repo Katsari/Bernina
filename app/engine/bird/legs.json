@@ -1,0 +1,126 @@
+{
+ "about": "Eagle vs Express slice legs, southbound. Each line is the safe line as lat, lon and metres over the floor: along the valley, or on the windward slope where a leg climbs and needs its ridge lift; the air is pinned per leg (Ospizio to Alp Grüm takes Lagalb's south-west wind, which lifts on the slope the track runs along; in the down-valley wind no line along Lago Bianco finished): wind toward world x, z (north is -z) in m/s, the unit vector to the sun, and the thermal clock in seconds. A leg with a race has an id, a start perch on a catenary mast (its chainage) with the point its drop aims at, the finish gate round the finish station's stop (half length and half width, metres, and height over the rail) and the head start in seconds, derived so the train stands at the finish, timed from the drop, at the par rule's share of the gold par (scripts/par.ts). The par bot flies `par`: points as in a line, and stretches along the track (chainages from and to, metres from the centre toward the masts, negative away from them, and metres over the rail), threading the masts and gallery pillars where the track runs, and cutting straight down from Alp Grüm to Cavaglia.",
+ "legs": [
+  {
+   "id": "lagalb-ospizio",
+   "from": "Bernina Lagalb",
+   "to": "Ospizio Bernina",
+   "air": {"windToward": [0.82, -0.57], "windSpeed": 6, "sun": [0, 0.906, 0.423], "thermalTime": 0},
+   "line": [
+    [46.4363, 9.99144, 8],
+    [46.43412, 9.99659, 10],
+    [46.43042, 9.99965, 10],
+    [46.42691, 9.99892, 10],
+    [46.4258, 9.99888, 10],
+    [46.42579, 10.00332, 10],
+    [46.42218, 10.00557, 10],
+    [46.4213, 10.00858, 10],
+    [46.41905, 10.01334, 10],
+    [46.41677, 10.01509, 10],
+    [46.41668, 10.02027, 10],
+    [46.41255, 10.02209, 10],
+    [46.40876, 10.01972, 6]
+   ],
+   "par": [
+    {"track": [17990, 19400], "side": 6.0, "above": 5},
+    {"track": [19420, 19540], "side": -5.5, "above": 5},
+    {"track": [19560, 22680], "side": 6.0, "above": 5}
+   ],
+   "start": {"mastChainage": 17975, "dropToward": [46.43368, 9.99481]},
+   "gate": {"halfLength": 70, "halfWidth": 14, "height": 30},
+   "headStart": 106
+  },
+  {
+   "id": "ospizio-alpgruem",
+   "from": "Ospizio Bernina",
+   "to": "Alp Grüm",
+   "air": {"windToward": [0.82, -0.57], "windSpeed": 6, "sun": [0.26, 0.83, 0.49], "thermalTime": 0},
+   "line": [
+    [46.40641, 10.02224, 10],
+    [46.40584, 10.02298, 10],
+    [46.40352, 10.02694, 10],
+    [46.40084, 10.03051, 10],
+    [46.39801, 10.03288, 10],
+    [46.39459, 10.03342, 10],
+    [46.39104, 10.03234, 10],
+    [46.38739, 10.03166, 10],
+    [46.3839, 10.03205, 10],
+    [46.38058, 10.02997, 10],
+    [46.37748, 10.0285, 10],
+    [46.37451, 10.03147, 12]
+   ],
+   "par": [
+    {"track": [22790, 24880], "side": 5.6, "above": 4},
+    {"track": [24900, 25030], "side": -5.0, "above": 4},
+    {"track": [25050, 25620], "side": 5.6, "above": 4},
+    {"track": [25640, 25970], "side": 5.0, "above": 4},
+    {"track": [25990, 26860], "side": 5.6, "above": 4},
+    {"track": [26880, 27130], "side": -5.0, "above": 4},
+    {"track": [27150, 27240], "side": 5.6, "above": 4}
+   ],
+   "start": {"mastChainage": 22775, "dropToward": [46.40641, 10.02224]},
+   "gate": {"halfLength": 70, "halfWidth": 14, "height": 30},
+   "headStart": 99
+  },
+  {
+   "id": "alpgruem-cavaglia",
+   "from": "Alp Grüm",
+   "to": "Cavaglia",
+   "air": {"windToward": [0.2, 0.98], "windSpeed": 3, "sun": [0.26, 0.83, 0.49], "thermalTime": 0},
+   "line": [
+    [46.37355, 10.03146, 25],
+    [46.37401, 10.03093, 25],
+    [46.37651, 10.02746, 25],
+    [46.37563, 10.02811, 25],
+    [46.37242, 10.03022, 25],
+    [46.37183, 10.03464, 25],
+    [46.37335, 10.0368, 25],
+    [46.37636, 10.0393, 25],
+    [46.37932, 10.03959, 25],
+    [46.37603, 10.04038, 25],
+    [46.37265, 10.03904, 25],
+    [46.37288, 10.04158, 25],
+    [46.37439, 10.04305, 25],
+    [46.37084, 10.04353, 25],
+    [46.3674, 10.043, 25],
+    [46.36424, 10.0443, 12]
+   ],
+   "par": [
+    [46.3725, 10.0325, 20],
+    [46.3685, 10.0385, 15],
+    {"track": [32600, 33140], "side": 5.5, "above": 5},
+    [46.36424, 10.0443, 6]
+   ],
+   "start": {"mastChainage": 27375, "dropToward": [46.37495, 10.03]},
+   "gate": {"halfLength": 70, "halfWidth": 14, "height": 30},
+   "headStart": 349
+  },
+  {
+   "id": "miralago-brusio",
+   "from": "Miralago",
+   "to": "Brusio",
+   "air": {"windToward": [0.65, 0.76], "windSpeed": 5, "sun": [0.35, 0.85, 0.39], "thermalTime": 0},
+   "line": [
+    [46.27316, 10.10169, 12],
+    [46.27175, 10.10473, 18],
+    [46.2712, 10.1084, 18],
+    [46.26971, 10.11143, 12],
+    [46.26812, 10.11435, 12],
+    [46.26602, 10.11651, 12],
+    [46.26386, 10.11846, 12],
+    [46.26195, 10.12078, 12],
+    [46.26138, 10.12439, 12],
+    [46.26034, 10.12529, 12],
+    [46.25925, 10.1247, 12]
+   ],
+   "par": [
+    {"track": [51045, 51260], "side": 6.0, "above": 5},
+    {"track": [51280, 51820], "side": 6.0, "above": 17},
+    {"track": [51840, 53960], "side": 5.5, "above": 5}
+   ],
+   "start": {"mastChainage": 51025, "dropToward": [46.27221, 10.10423]},
+   "gate": {"halfLength": 70, "halfWidth": 14, "height": 30},
+   "headStart": 78
+  }
+ ]
+}

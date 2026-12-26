@@ -1,0 +1,46 @@
+{
+ "about": "Par times per raced leg, seconds from the race train's departure, written by scripts/par.ts from the bot flying each leg; fingerprint covers the flight code and leg data they came from (scripts/lib/par-fingerprint.ts).",
+ "rule": {
+  "silver": 1.25,
+  "train": 1.5
+ },
+ "fingerprint": "7c2de475529b1b35d2dc124c27263799917c3be0486818d97e90343b5e951398",
+ "legs": [
+  {
+   "id": "lagalb-ospizio",
+   "flight": 168.45,
+   "drop": 2.2,
+   "headStart": 106,
+   "gold": 276.65,
+   "silver": 319.31,
+   "bronze": 362.58
+  },
+  {
+   "id": "ospizio-alpgruem",
+   "flight": 146.87,
+   "drop": 2.2,
+   "headStart": 99,
+   "gold": 248.07,
+   "silver": 285.33,
+   "bronze": 323.6
+  },
+  {
+   "id": "alpgruem-cavaglia",
+   "flight": 69.07,
+   "drop": 2.2,
+   "headStart": 349,
+   "gold": 420.27,
+   "silver": 438.08,
+   "bronze": 456.4
+  },
+  {
+   "id": "miralago-brusio",
+   "flight": 123.13,
+   "drop": 2.2,
+   "headStart": 78,
+   "gold": 203.33,
+   "silver": 234.67,
+   "bronze": 266.85
+  }
+ ]
+}

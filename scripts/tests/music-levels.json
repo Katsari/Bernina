@@ -1,0 +1,23 @@
+{
+  "engadin-day": -24.9,
+  "engadin-golden": -25.5,
+  "engadin-night": -28.1,
+  "engadin-rain": -25.3,
+  "pass-day": -28,
+  "pass-snow": -28.6,
+  "pass-storm": -39.9,
+  "pass-key-change": -26.8,
+  "descent-day": -25.1,
+  "poschiavo-day": -26.4,
+  "poschiavo-golden": -26.6,
+  "tirano-day": -26.9,
+  "riding-engadin": -26.9,
+  "riding-poschiavo": -24.6,
+  "riding-tunnel": -24.5,
+  "riding-station": -27.5,
+  "underwater": -33,
+  "cue-palu": -25.3,
+  "cue-spiral": -26.9,
+  "taiswald-waltz": -29.7,
+  "poschiavo-chorale": -36.5
+}

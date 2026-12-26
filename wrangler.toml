@@ -1,0 +1,8 @@
+#:schema node_modules/wrangler/config-schema.json
+# Static site served by Cloudflare Workers static assets (what new Pages projects deploy to now).
+name = "bernina-painterly"
+compatibility_date = "2026-09-01"
+
+[assets]
+directory = "./.output/public"
+not_found_handling = "single-page-application"

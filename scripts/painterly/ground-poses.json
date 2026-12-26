@@ -1,0 +1,8 @@
+{
+  "frames": [
+    { "preset": "lagobianco", "time": "noon", "weather": "clear", "pose": "46.4372,9.9905,1.7,46.4340,9.9990" },
+    { "preset": "morteratsch", "time": "noon", "weather": "clear", "pose": "46.4267,9.9401,1.7,46.4267,9.9453" },
+    { "preset": "morteratsch", "time": "noon", "weather": "clear", "pose": "46.4600,9.9300,150,46.4400,9.9420" },
+    { "preset": "morteratsch", "time": "noon", "weather": "clear", "pose": "46.4330,9.9277,30,46.4235,9.9498" }
+  ]
+}

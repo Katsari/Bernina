@@ -1,0 +1,7 @@
+{
+  // `nuxt typecheck` needs a tsconfig at the repo root. The real settings come
+  // from the one `nuxt prepare` writes into `.nuxt/`, which is git-ignored, so
+  // this file only points at it. The pipeline scripts are checked separately
+  // by `tsconfig.scripts.json`, because they run in Node, not in the browser.
+  "extends": "./.nuxt/tsconfig.json"
+}

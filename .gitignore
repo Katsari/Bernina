@@ -1,0 +1,49 @@
+# No trailing slash, so symlinks in agent worktrees are ignored too.
+node_modules
+.nuxt/
+.output/
+.data/
+
+# `nuxt generate` leaves this as a symlink to .output/public, and a trailing
+# slash would not match a symlink.
+dist
+
+# Downloads the pipeline caches. Never fetched twice, never committed.
+.cache
+
+# Source models the user downloads by hand. ASSETS.md records where they came from.
+assets/raw/
+
+# Third-party artwork used as a visual reference. Not ours to redistribute.
+assets/reference/
+
+# Test fixtures written by `npm run models`. Real converted models live beside
+# this folder in public/models/ and are committed and served.
+public/models/fixtures/
+
+# Review renders. Individual shots are attached to the chat, not committed.
+renders/
+
+*.log
+.DS_Store
+.env
+
+# The pipeline venv. Recreate with `uv venv && uv pip install -r scripts/requirements.txt`.
+.venv
+
+# Python bytecode from the pipeline.
+__pycache__/
+*.py[cod]
+
+# Local editor settings.
+.vscode/
+.idea/
+
+*.tsbuildinfo
+coverage/
+
+# Icon concepts and preview sheets written by `npm run icons`; the chosen set lives in public/icons/.
+public-icons-options/
+
+# Evidence runs: inspector reports, captures, and scores.
+artifacts/

@@ -1,0 +1,163 @@
+<!--
+  Minimalist Swiss loading screen, painted before any script arrives: the Bernina line's
+  elevation profile, the red train climbing it, and load progress. Styles sit inside the
+  root so they move with it when the app lifts it out of Nuxt's loader box.
+-->
+<div id="bernina-loading" class="loading bl" data-time="morning" role="status" aria-live="polite">
+<style>
+@font-face{font-family:'Bernina Lettering';font-weight:700;font-display:block;src:url(data:font/woff2;base64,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) format('woff2')}
+.bl{--paper:#f7f3ec;--ink:#1e2830;--ink-dim:#5b646c;--fill:rgba(30,40,48,.045);--track:rgba(200,16,46,.18);--red:#c8102e}
+.bl[data-time=night]{--paper:#131b24;--ink:#f2ede4;--ink-dim:#9aa6b2;--fill:rgba(242,237,228,.055);--track:rgba(224,52,74,.26);--red:#e0344a}
+.bl{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:clamp(24px,6vw,56px);background:var(--paper);color:var(--ink);font-family:var(--font-ui,'Source Sans 3',system-ui,sans-serif);-webkit-font-smoothing:antialiased;transition:opacity .4s cubic-bezier(.22,1,.36,1)}
+.bl ::selection{background:var(--red);color:var(--paper)}
+.bl--out{opacity:0;pointer-events:none}
+.bl-band{width:100%;max-width:720px;display:flex;flex-direction:column}
+.bl-head{display:flex;align-items:baseline;justify-content:space-between;gap:24px}
+.bl-title{margin:0}
+.bl-name{margin:0;color:var(--red);font:700 clamp(40px,5.5vw,56px)/.88 'Bernina Lettering','Oswald','Arial Narrow',sans-serif;letter-spacing:.02em;text-transform:uppercase}
+.bl-route{margin:10px 0 0;color:var(--ink-dim);font:700 12px/1 'Bernina Lettering','Oswald','Arial Narrow',sans-serif;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.bl-count{margin:0;min-width:4ch;text-align:right}
+.bl-pct{display:block;color:var(--ink);font:600 clamp(34px,4.8vw,46px)/1 var(--font-ui,'Source Sans 3',system-ui,sans-serif);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.bl-line{margin:clamp(32px,6vh,52px) 0 18px}
+.bl-profile{position:relative;height:clamp(84px,14vh,120px)}
+.bl-plot{position:absolute;left:0;right:0;top:16px;bottom:2px}
+.bl-graph{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bl-fill{fill:var(--fill)}
+.bl-track,.bl-done{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.bl-track{stroke:var(--track)}
+.bl-done{stroke:var(--red)}
+.bl-train{position:absolute;left:0;top:0;width:28px;height:11px;margin:-11px 0 0 -14px;transform-origin:50% 100%;pointer-events:none}
+.bl-foot{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0}
+.bl-station{color:var(--ink-dim);font-size:12px;font-weight:600;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bl .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:520px){
+.bl-route{margin-top:8px}
+.bl-line{margin:28px 0 14px}
+}
+@media (prefers-reduced-motion:reduce){.bl{transition:none}}
+</style>
+<div class="bl-band">
+<div class="bl-head">
+<div class="bl-title">
+<h1 class="bl-name">Bernina</h1>
+<p class="bl-route">St. Moritz · Tirano</p>
+</div>
+<p class="bl-count" aria-hidden="true"><span class="bl-pct">0%</span></p>
+</div>
+<div class="bl-line">
+<div class="bl-profile" role="progressbar" aria-label="Loading the line" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+<div class="bl-plot">
+<svg class="bl-graph" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+<clipPath id="bl-clip"><rect id="bl-done-rect" x="-10" y="-10" width="0" height="120"/></clipPath>
+<path class="bl-fill"/>
+<defs><path id="bl-profile-line" vector-effect="non-scaling-stroke" d="M0 30.3L6.6 30.5L13.2 30.3L19.8 30.2L26.3 32.3L32.9 33L39.5 33.1L46.1 32.7L52.7 32.3L59.3 32.1L65.8 31.5L72.4 31.2L79 30.9L85.6 30.6L92.2 30.4L98.8 30.4L105.3 29.8L111.9 28.6L118.5 28.2L125.1 28.1L131.7 28.1L138.3 27.8L144.8 27.6L151.4 27.3L158 26.9L164.6 26.7L171.2 26.4L177.8 26.2L184.3 25.9L190.9 25.5L197.5 24.9L204.1 24.1L210.7 22.9L217.3 21.5L223.8 20.3L230.4 19L237 18.8L243.6 18.4L250.2 18.1L256.8 17.8L263.3 17.2L269.9 16.8L276.5 16.1L283.1 16.1L289.7 15.7L296.3 15.5L302.8 14.5L309.4 14.2L316 13.6L322.6 12.5L329.2 11.2L335.8 10L342.3 9.2L348.9 9L355.5 8.8L362.1 8.8L368.7 8.5L375.3 8.2L381.8 8.7L388.4 8.7L395 8.7L401.6 8.7L408.2 8.7L414.8 9.7L421.3 9.8L427.9 11.4L434.5 13.3L441.1 14.7L447.7 15.7L454.3 16.7L460.9 18.2L467.4 19.3L474 20.7L480.6 21.9L487.2 22.9L493.8 24.1L500.4 25.4L506.9 26.7L513.5 28L520.1 29.3L526.7 30.4L533.3 31.9L539.9 33.1L546.4 34.1L553 34.4L559.6 35.3L566.2 36.5L572.8 37.9L579.4 39.1L585.9 40.5L592.5 40.9L599.1 43L605.7 44.3L612.3 45.4L618.9 46.4L625.4 47.7L632 48.6L638.6 49.9L645.2 51.2L651.8 52.5L658.4 53.8L664.9 55.8L671.5 56.4L678.1 57.7L684.7 59L691.3 60.3L697.9 61.5L704.4 62.8L711 64.2L717.6 65.5L724.2 65.7L730.8 65.7L737.4 65.9L743.9 66.6L750.5 66.9L757.1 67L763.7 67.2L770.3 67.3L776.9 67.5L783.4 67.7L790 67.8L796.6 67.9L803.2 67.9L809.8 67.8L816.4 67.8L822.9 67.7L829.5 67.8L836.1 67.9L842.7 68.1L849.3 69L855.9 70.3L862.5 71.6L869 72.9L875.6 74.2L882.2 75.5L888.8 76.4L895.4 77.5L902 79.5L908.5 79.7L915.1 81L921.7 82.3L928.3 83.5L934.9 84.8L941.5 86.1L948 86.8L954.6 87.3L961.2 88.4L967.8 89.7L974.4 91L981 91.7L987.5 92.4L994.1 92.7L1000 92.6"/></defs>
+<use class="bl-track" href="#bl-profile-line"/>
+<use class="bl-done" href="#bl-profile-line" clip-path="url(#bl-clip)"/>
+</svg>
+<svg class="bl-train" viewBox="0 0 26 10" aria-hidden="true"><path fill="#c8102e" d="M0 1.5q0-1 1-1h10v8H1q-1 0-1-1zM12 .5h9q3 0 4.2 3l.8 2.2q.4 2.8-2 2.8H12z"/><path fill="#fae49b" d="M1.5 2h2.2v2.4H1.5zm3.2 0h2.2v2.4H4.7zm3.2 0h2.2v2.4H7.9zM13.5 2h2.2v2.4h-2.2zm3.2 0h2.2v2.4h-2.2z"/><path fill="#1a2530" d="M21.6 1.8q1.8.3 2.6 2.6h-2.6z"/><path fill="#2b2b2b" d="M1 8.5h9v1.5H1zm12 0h10v1.5H13z"/></svg>
+</div>
+</div>
+</div>
+<p class="bl-foot" aria-hidden="true"><span class="bl-station">St. Moritz · 1775 m</span></p>
+</div>
+<span class="sr">Loading the mountains</span>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('bernina-loading')
+  if (!root) return
+  var q = new URLSearchParams(location.search)
+
+  // The hour of day the world starts at: `?time=` as a name or a 0 to 1 dial,
+  // else 09:00, the same rules as `readOptions` and `START_HOUR`.
+  var NAMED = { dawn: 5.75, morning: 9, noon: 13, golden: 19, dusk: 21, night: 22.25 }
+  var DIAL = [[0, 5.75], [0.2, 9], [0.4, 13], [0.65, 19], [0.82, 21], [1, 22.25]]
+  var t = q.get('time')
+  var hour = 9
+  if (t !== null && NAMED.hasOwnProperty(t)) hour = NAMED[t]
+  else if (t !== null && t !== '' && isFinite(+t) && +t >= 0 && +t <= 1) {
+    for (var k = 1; k < DIAL.length; k++) if (+t <= DIAL[k][0]) { hour = DIAL[k - 1][1] + (DIAL[k][1] - DIAL[k - 1][1]) * (+t - DIAL[k - 1][0]) / (DIAL[k][0] - DIAL[k - 1][0]); break }
+  }
+  function palette(h) { return h < 5.75 || h >= 21.75 ? 'night' : 'morning' }
+
+  function setPalette(h) { root.setAttribute('data-time', palette(h)) }
+  setPalette(hour)
+
+  // Stations: name, position along the line (0 to 1000), height in metres.
+  var STATIONS = [['St. Moritz', 0.4, 1775], ['Celerina Staz', 34.6, 1719], ['Punt Muragl Staz', 59.3, 1736], ['Pontresina', 96.5, 1776], ['Surovas', 120.2, 1822], ['Morteratsch', 200.6, 1899], ['Bernina Suot', 258.6, 2047], ['Bernina Diavolezza', 277.2, 2082], ['Bernina Lagalb', 294.7, 2100], ['Ospizio Bernina', 373.6, 2253], ['Alp Grüm', 448.4, 2088], ['Cavaglia', 546.9, 1693], ['Cadera', 630.7, 1382], ['Poschiavo', 720.2, 1015], ['Li Curt', 747.7, 988], ['Le Prese', 790.9, 966], ['Miralago', 837.7, 964], ['Brusio', 888.3, 780], ['Tirano', 1000, 429]]
+  var line = root.querySelector('#bl-profile-line')
+  var plot = root.querySelector('.bl-plot')
+  var total = line.getTotalLength()
+  root.querySelector('.bl-fill').setAttribute('d', 'M0 100L' + line.getAttribute('d').slice(1) + 'V100z')
+  function yAt(x) {
+    var lo = 0, hi = total
+    for (var i = 0; i < 18; i++) { var mid = (lo + hi) / 2; if (line.getPointAtLength(mid).x < x) lo = mid; else hi = mid }
+    return line.getPointAtLength(hi).y
+  }
+  var rect = root.querySelector('#bl-done-rect')
+  var train = root.querySelector('.bl-train')
+  var bar = root.querySelector('.bl-profile')
+  var label = root.querySelector('.bl-station')
+  var pct = root.querySelector('.bl-pct')
+  var shown = 0
+  var target = 0
+  var named = -1
+  function draw(p) {
+    var x = p * 1000
+    var y = yAt(x)
+    rect.setAttribute('width', (x + 10).toFixed(1))
+    train.style.left = p * 100 + '%'
+    train.style.top = y + '%'
+    var w = plot.clientWidth || 640
+    var h = plot.clientHeight || 96
+    var dx = 8
+    var y0 = yAt(Math.max(0, x - dx))
+    var y1 = yAt(Math.min(1000, x + dx))
+    var deg = Math.atan2(((y1 - y0) / 100) * h, ((Math.min(1000, x + dx) - Math.max(0, x - dx)) / 1000) * w) * 57.2958
+    train.style.transform = 'rotate(' + deg.toFixed(1) + 'deg)'
+    var at = 0
+    for (var i = 0; i < STATIONS.length; i++) if (STATIONS[i][1] <= x + 0.5) at = i
+    if (at !== named) {
+      named = at
+      label.textContent = STATIONS[at][0] + ' · ' + STATIONS[at][2] + ' m'
+    }
+    var percent = String(Math.round(p * 100))
+    if (bar.getAttribute('aria-valuenow') !== percent) {
+      bar.setAttribute('aria-valuenow', percent)
+      pct.textContent = percent + '%'
+    }
+  }
+
+  var pinned = parseFloat(q.get('loading') || '')
+  var hold = q.has('loading')
+  if (pinned >= 0 && pinned <= 1) target = shown = pinned
+
+  var started = performance.now()
+  var last = started
+  var taken = false
+  var running = true
+  function frameStep(now) {
+    if (!running) return
+    // Until the app takes over, creep toward a tenth: the page and its code are loading.
+    if (!taken && !(pinned >= 0)) target = Math.max(target, 0.1 * (1 - Math.exp(-(now - started) / 1500)))
+    // Eases toward the target in about a third of a second, whatever the frame rate.
+    shown += (target - shown) * (1 - Math.exp(-(now - last) / 120))
+    last = now
+    if (Math.abs(target - shown) < 0.0005) shown = target
+    draw(shown)
+    requestAnimationFrame(frameStep)
+  }
+  draw(shown)
+  requestAnimationFrame(frameStep)
+
+  window.__berninaLoading = {
+    hold: hold,
+    set: function (p) {
+      taken = true
+      if (!(pinned >= 0)) target = Math.max(target, Math.min(1, p))
+    },
+    hour: setPalette,
+    stop: function () { running = false },
+  }
+})()
+</script>

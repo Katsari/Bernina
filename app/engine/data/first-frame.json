@@ -1,0 +1,24 @@
+{
+  "$comment": "What the first frame may fetch, besides the page and its JS. The loader in app/engine/world-data.ts reads this list and scripts/check-budget.mjs sums it against the 4 MB first-frame limit, so the two cannot drift. `nearestTiles` heightmap tiles, the ones nearest the camera, also load before the first frame; everything in `deferred` and the other tiles load after it. A player's start, which keeps the loading screen up until its whole view is built and so waits for all of these anyway, fetches them all at once and writes every tile before its first frame.",
+  "files": [
+    "/data/heightmap/low.png",
+    "/data/track.bin",
+    "/data/lakes.bin",
+    "/data/bathymetry.bin",
+    "/data/glaciers.bin",
+    "/data/rivers.bin",
+    "/data/roads.bin",
+    "/models/track/track-tile.glb",
+    "/models/track/rail-straight.glb"
+  ],
+  "nearestTiles": 4,
+  "deferred": [
+    "/data/buildings.bin",
+    "/data/building-heights.bin",
+    "/data/streets.bin",
+    "/data/forests.bin",
+    "/data/heightmap/far.png",
+    "/data/relief.png",
+    "/data/landcover.png"
+  ]
+}
